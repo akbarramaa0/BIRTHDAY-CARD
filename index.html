@@ -309,7 +309,7 @@ img{max-width:100%}
       <div class="frame"><div class="inner">
         <div class="pcol">
           <span class="idpill">ID AL-0020</span>
-          <div class="pic"><span>🌸</span><img src="foto/profil.jpg" alt="" onerror="this.remove()">
+          <div class="pic"><span>🌸</span><img src="profil.jpg" alt="" onerror="this.remove()">
             <svg class="bw a" viewBox="0 0 100 60"><use href="#bow"/></svg><svg class="bw b" viewBox="0 0 100 60"><use href="#bow"/></svg>
             <svg class="bw c" viewBox="0 0 100 60"><use href="#bow"/></svg><svg class="bw d" viewBox="0 0 100 60"><use href="#bow"/></svg>
             <svg class="bw e" viewBox="0 0 100 60"><use href="#bow"/></svg>
@@ -349,7 +349,7 @@ img{max-width:100%}
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </section>
-<audio id="bgm" src="musik/beranjak-dewasa.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="beranjak-dewasa.mp3" loop preload="auto"></audio>
 
 <!-- AMPLOP -->
 <section id="intro">
@@ -432,7 +432,7 @@ const CONFIG = {
 };
 // Foto yang berjalan di running text. Taruh file di folder "foto" di samping file ini.
 // Urutan bisa kamu tukar; tambah atau kurangi baris sesuai jumlah fotomu. Semua foto tampil rasio 3:4.
-const FOTO = ["foto/1.jpg","foto/2.jpg","foto/3.jpg","foto/4.jpg","foto/5.jpg","foto/6.jpg","foto/7.jpg","foto/8.jpg","foto/9.jpg","foto/10.jpg","foto/11.jpg"];
+const FOTO = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg"];
 
 const PESAN = [
  {t:"happy birthday (duluan yaa), sayangku 🎂🌸", big:1},
@@ -538,7 +538,7 @@ const ICONS = {
 $("#grid").innerHTML = PLACES.map(p => `
   <div class="card" id="c-${p.id}">
     <span class="ribbon">pilihanku 💗</span>
-    <div class="thumb"><span>☕</span><img src="foto/${p.id}.jpg" alt="Foto ${p.n}" loading="lazy" onerror="this.remove()"></div>
+    <div class="thumb"><span>☕</span><img src="${p.id}.jpg" alt="Foto ${p.n}" loading="lazy" onerror="this.remove()"></div>
     <div class="top">
       <div class="badge" title="${p.w} · ${AREA[p.i]}">${ICONS[p.id]}<b>${p.i}</b></div>
       <div><h4>${p.n}</h4><div class="area">${p.w} · ${AREA[p.i]}</div></div>
@@ -693,7 +693,7 @@ function drawTicket(p, note){
 const placeOf = s => PLACES.find(x => x.id === s.id);
 const waText = (s,p) => ["🎟️ *TIKET JALAN BARENG* 🎟️","",`Dari: *${CONFIG.nama}*`,`📍 Tempat: *${p.n}*`,`🏠 Alamat: ${ADDR[p.id]} (${AREA[p.i]})`,
   s.catatan ? `📝 Pesan: ${s.catatan}` : null,"","Tiketnya aku lampirin yaa 🎀"].filter(l => l !== null).join("\n");
-async function prep(p){ const [ph,ic] = await Promise.all([loadImg(`foto/${p.id}.jpg`), iconImg(p.id), fontsReady()]); TK.photo = ph; TK.icon = ic; TK.id = p.id; }
+async function prep(p){ const [ph,ic] = await Promise.all([loadImg(`${p.id}.jpg`), iconImg(p.id), fontsReady()]); TK.photo = ph; TK.icon = ic; TK.id = p.id; }
 function makeTicket(){
   const s = load(), p = placeOf(s);
   try { return drawTicket(p,s.catatan).toDataURL("image/png"); }
